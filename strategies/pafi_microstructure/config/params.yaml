@@ -1,0 +1,94 @@
+# PAFI Strategy Configuration
+# Passive-Aggressive Flow Imbalance Microstructure Strategy
+
+strategy:
+  name: "PAFI_Microstructure"
+  version: "1.0.0"
+  description: "Market microstructure mean reversion exploiting passive-aggressive flow imbalances"
+
+# Flow Detection Parameters
+flow_detection:
+  passive_imbalance_threshold: 0.30        # Min |passive imbalance| to consider
+  aggressive_imbalance_threshold: 0.40     # Min |aggressive imbalance| to consider
+  absorption_ratio_min: 1.5                # Min passive/aggressive volume ratio
+  absorption_ratio_max: 5.0                # Max ratio (avoid stale orders)
+  divergence_threshold: 0.50               # Min |passive - aggressive| divergence
+
+# Position Sizing
+position_sizing:
+  base_position_size: 0.10                 # Base position as % of equity
+  max_position_size: 0.30                  # Max position as % of equity
+  kelly_fraction: 0.50                     # Half-Kelly for safety
+  volatility_scaling: true                 # Scale positions by volatility
+  target_volatility: 0.02                  # Target annualized volatility
+
+# Risk Management
+risk_management:
+  stop_loss_pct: 0.015                     # 1.5% stop loss
+  take_profit_pct: 0.025                   # 2.5% take profit
+  time_stop_minutes: 30                    # Max hold time
+  max_trades_per_hour: 6                   # Rate limiting
+  
+  # Circuit breakers
+  max_drawdown_pct: 0.15                   # Halt trading at 15% drawdown
+  daily_loss_limit_pct: 0.03               # Halt at 3% daily loss
+  consecutive_loss_limit: 3                # Halt after 3 consecutive losses
+  circuit_breaker_cooldown_hours: 24       # Cooldown period
+  
+  # Exposure limits
+  max_total_exposure: 1.0                  # Max total portfolio exposure
+  max_single_asset_exposure: 0.30          # Max single asset exposure
+  base_risk_per_trade: 0.01                # Base risk per trade (1%)
+  max_risk_per_trade: 0.03                 # Max risk per trade (3%)
+
+# Signal Generation
+signal_generation:
+  confidence_threshold: 0.50               # Min confidence to trade
+  strength_threshold: 0.30                 # Min signal strength
+  signal_cooldown_seconds: 300             # Min time between signals
+  
+  # Factor weights for confidence calculation
+  factor_weights:
+    flow_divergence: 0.30
+    absorption_pattern: 0.25
+    regime_alignment: 0.20
+    statistical_confirmation: 0.15
+    order_book_pressure: 0.10
+
+# Market Filters
+market_filters:
+  min_volatility: 0.005                    # Min volatility to trade
+  max_volatility: 0.05                     # Max volatility to trade
+  min_trade_intensity: 0.5                 # Min trades per second
+  
+  # Regime filters
+  allowed_regimes:
+    - passive_dominant
+    - normal
+  blocked_regimes:
+    - high_toxicity
+
+# Execution
+execution:
+  order_type: "market"                     # Market orders for speed
+  base_latency_ms: 100                     # Base execution latency
+  slippage_model: "linear"                 # Slippage model
+  impact_coefficient: 0.1                  # Market impact coefficient
+  impact_exponent: 0.5                     # Market impact exponent
+  
+  # Fees (adjust for your exchange)
+  maker_fee: 0.0002                        # 0.02% maker fee
+  taker_fee: 0.0005                        # 0.05% taker fee
+
+# Data Parameters
+data:
+  tick_aggregation_ms: 60000               # Flow calculation window (1 min)
+  price_lookback_bars: 50                  # Bars for indicator calculation
+  volatility_lookback: 20                  # Bars for volatility calc
+
+# Logging
+logging:
+  level: "INFO"
+  log_trades: true
+  log_signals: true
+  log_metrics: true

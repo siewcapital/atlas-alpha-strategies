@@ -1,0 +1,143 @@
+# Asset Configuration for PAFI Strategy
+
+# Primary Trading Assets
+assets:
+  BTCUSDT:
+    symbol: "BTCUSDT"
+    exchange: "binance"
+    quote_currency: "USDT"
+    base_currency: "BTC"
+    
+    # Strategy parameters (override defaults)
+    params:
+      passive_imbalance_threshold: 0.30
+      aggressive_imbalance_threshold: 0.40
+      absorption_ratio_min: 1.5
+      stop_loss_pct: 0.015
+      take_profit_pct: 0.025
+    
+    # Position sizing
+    sizing:
+      base_position: 0.10
+      max_position: 0.30
+      volatility_adjustment: 1.0
+    
+    # Market specific
+    market:
+      min_order_size: 0.001
+      tick_size: 0.01
+      lot_size: 0.001
+
+  ETHUSDT:
+    symbol: "ETHUSDT"
+    exchange: "binance"
+    quote_currency: "USDT"
+    base_currency: "ETH"
+    
+    params:
+      passive_imbalance_threshold: 0.28
+      aggressive_imbalance_threshold: 0.38
+      absorption_ratio_min: 1.4
+      stop_loss_pct: 0.018
+      take_profit_pct: 0.028
+    
+    sizing:
+      base_position: 0.12
+      max_position: 0.30
+      volatility_adjustment: 1.1
+    
+    market:
+      min_order_size: 0.01
+      tick_size: 0.01
+      lot_size: 0.01
+
+  SOLUSDT:
+    symbol: "SOLUSDT"
+    exchange: "binance"
+    quote_currency: "USDT"
+    base_currency: "SOL"
+    
+    params:
+      passive_imbalance_threshold: 0.32
+      aggressive_imbalance_threshold: 0.42
+      absorption_ratio_min: 1.6
+      stop_loss_pct: 0.020
+      take_profit_pct: 0.030
+    
+    sizing:
+      base_position: 0.08
+      max_position: 0.25
+      volatility_adjustment: 1.2
+    
+    market:
+      min_order_size: 0.01
+      tick_size: 0.001
+      lot_size: 0.01
+
+# Portfolio Configuration
+portfolio:
+  # Correlation limits
+  max_correlation: 0.70                    # Max correlation between positions
+  correlation_lookback: 50                 # Bars for correlation calc
+  
+  # Sector exposure
+  sectors:
+    crypto:
+      max_exposure: 0.80
+      assets:
+        - BTCUSDT
+        - ETHUSDT
+        - SOLUSDT
+  
+  # Portfolio heat
+  max_portfolio_heat: 0.50                 # Max aggregate risk
+
+# Exchange Configuration
+exchanges:
+  binance:
+    name: "Binance"
+    api_endpoint: "https://api.binance.com"
+    ws_endpoint: "wss://stream.binance.com:9443/ws"
+    
+    rate_limits:
+      requests_per_minute: 1200
+      orders_per_second: 10
+      orders_per_day: 200000
+    
+    fees:
+      maker: 0.0002
+      taker: 0.0005
+    
+    # Data streams
+    streams:
+      - ticker
+      - trade
+      - depth@100ms
+      - aggTrade
+
+  bybit:
+    name: "Bybit"
+    api_endpoint: "https://api.bybit.com"
+    ws_endpoint: "wss://stream.bybit.com/realtime"
+    
+    rate_limits:
+      requests_per_minute: 120
+      orders_per_second: 10
+    
+    fees:
+      maker: 0.0001
+      taker: 0.0006
+
+# Data Sources
+data_sources:
+  primary: "binance"
+  backup: "bybit"
+  
+  tick_data:
+    enabled: true
+    retention_hours: 24
+  
+  order_book:
+    enabled: true
+    levels: 20
+    update_frequency_ms: 100
