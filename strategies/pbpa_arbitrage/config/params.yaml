@@ -1,0 +1,32 @@
+strategy:
+  name: "Polymarket-Binance Probability Arbitrage (PBPA)"
+  version: "1.0.0"
+  description: "Exploits probability mispricing between prediction markets and perp futures."
+
+parameters:
+  # Black-Scholes Inputs
+  risk_free_rate: 0.05
+  default_volatility: 0.65  # 65% annualized volatility
+  min_spread_threshold: 0.03  # 3% difference between P_theo and P_poly to enter
+  max_spread_threshold: 0.15  # Avoid massive outliers which could be oracle bugs
+  
+  # Trading Parameters
+  max_position_size_usd: 10000
+  kelly_fraction: 0.5  # Half-Kelly for risk safety
+  maker_fee: 0.0002
+  taker_fee: 0.0005
+  slippage_model: "linear"
+  slippage_coefficient: 0.001
+
+  # Time Parameters
+  lookback_period: 100
+  rebalance_frequency: "1min"
+  max_holding_period_days: 1.0
+
+risk_management:
+  max_drawdown: 0.10
+  daily_loss_limit: 0.02
+  max_leverage: 2.0
+  delta_neutral: true
+  stop_loss_pct: 0.05
+  take_profit_pct: 0.10
